@@ -25,6 +25,11 @@ def validate(sentence: str) -> str:
         raise ValueError("expected one sentence ending in a full stop")
     if "\n" in sentence or "  " in sentence:
         raise ValueError("sentence must be single-line with single spaces")
+    if not sentence[0].isupper():
+        raise ValueError("sentence must start with a capital letter")
+    bare = [word.strip(",.").lower() for word in words]
+    if any(left == right for left, right in zip(bare, bare[1:])):
+        raise ValueError("sentence contains a duplicated consecutive word")
     return sentence
 
 
